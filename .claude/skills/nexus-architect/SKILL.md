@@ -143,10 +143,22 @@ Surface the stack decision as the first item of the Gate 4 review packet (do NOT
 4. **Explain WHY** each change — cite the spec FR/NFR or AC that drives it.
 5. **WAIT for user approval.** Reply options:
    - `approve` → apply diff
-   - `revise [feedback]` → propose revised diff
+   - `revise [feedback]` → propose revised diff (capped at 3 rounds — see below)
    - `skip [section]` → drop specific changes from this round
    - `defer` → skip CLAUDE.md changes entirely for this feature
 6. After approve, apply. Append to plan: "CLAUDE.md updated — sections changed: [list]".
+
+**Revision cap.** Track revision count. After **3rd `revise`** in a row, STOP proposing new diffs and tell the user:
+
+```
+⚠️  CLAUDE.md diff revised 3 times without convergence.
+Reply:
+  • approve [as-is]   → accept the latest proposed diff
+  • skip              → drop CLAUDE.md changes for this feature
+  • escalate          → bounce to /nexus-vision or /nexus-clarify if the underlying spec/vision needs clarification
+```
+
+This prevents bikeshedding loops. If 3 rounds don't converge, the disagreement is usually upstream (vision or spec ambiguity), not in CLAUDE.md wording.
 
 Never silent edit. `CLAUDE.md` is shared contract; visibility is non-negotiable.
 

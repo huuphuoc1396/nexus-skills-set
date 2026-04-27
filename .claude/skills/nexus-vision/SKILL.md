@@ -137,8 +137,11 @@ Summary:
 
 Next steps (manual — N0 does not auto-init or auto-pick stack):
   • Review the vision file
-  • (Recommended) Run /nexus-architect to discuss product-level tech stack with the Tech Lead in vision mode — this locks the stack into docs/visions/[slug]_stack.md and generates an initial CLAUDE.md. Per-feature N4 invocations later inherit this stack.
-  • Start with the highest-priority feature: /nexus init [F1.slug]
+  • ⚠️  Strongly recommended next: /nexus-architect to discuss product-level stack
+       Skipping this means each feature's N4 picks its own stack independently → risk
+       of stack drift across the product (5 features → potentially 5 stacks). Lock once
+       at vision time, inherit everywhere — ~5 min discussion that prevents weeks of pain.
+  • Then start with the highest-priority feature: /nexus init [F1.slug]
   • Repeat /nexus init for each feature as bandwidth allows
 ```
 
