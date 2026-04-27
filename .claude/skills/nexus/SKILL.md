@@ -14,7 +14,7 @@ You coordinate the 7-node Nexus workflow. You hold the state, enforce gates, and
   → N5 Build → N6 Guard → N7 Launch → Gate Final → human merges
 ```
 
-**N0 Vision** is optional and stands outside the gated flow. Use it when the user comes with a *product* idea (multi-feature) instead of a single feature — N0 decomposes the idea into a list of feature slugs, then the user runs `/nexus init [slug]` for each. N0 does not change `.nexus/state.json`; the vision lives at `docs/visions/[slug]_vision.md`.
+**N0 Vision** is optional and stands outside the gated flow. Use it when the user comes with a *product* idea (multi-feature) instead of a single feature — N0 decomposes the idea into a list of feature slugs. After N0, recommend running `/nexus-architect` in **vision mode** to discuss product-level tech stack with the Tech Lead and lock it into `docs/visions/[product]_stack.md` + an initial `CLAUDE.md`. Then the user runs `/nexus init [slug]` for each feature; per-feature N4 invocations inherit the product-level stack. N0 does not change `.nexus/state.json`.
 
 ## Subcommands
 

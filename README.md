@@ -39,7 +39,7 @@ Then it auto-runs **N1 Clarify**, stops at Gate 1 for your review, and chains fo
 | **N1 Nexus Clarify** | Business Analyst | feature idea | `docs/stories/[slug]_stories.md` |
 | **N2 Nexus Canvas** | UI/UX Designer | approved stories | `docs/mockups/[slug]/*.html` |
 | **N3 Nexus Define** | Product Manager | stories + mockups | `docs/specs/[slug]_spec.md` |
-| **N4 Nexus Architect** | Tech Lead | spec | `docs/plans/[slug]_plan.md` + tailored `CLAUDE.md` + stack decision |
+| **N4 Nexus Architect** | Tech Lead (dual mode) | vision (vision mode) OR spec (feature mode) | `docs/visions/[product]_stack.md` + initial `CLAUDE.md` (vision mode); `docs/plans/[slug]_plan.md` + diff-and-discussed `CLAUDE.md` updates (feature mode) |
 | **N5 Nexus Build** | Senior Developer | plan + CLAUDE.md | code in repo |
 | **N6 Nexus Guard** | QA Engineer | code + ACs | tests + coverage report |
 | **N7 Nexus Launch** | DevOps Engineer | code + tests | PR description + (optional) CI workflow |

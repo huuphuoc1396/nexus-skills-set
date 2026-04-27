@@ -110,7 +110,7 @@ Heuristics for right-sizing:
 ## 6. Constraints
 - **Timeline**: {{e.g., MVP in 8 weeks, public beta by Q3}}
 - **Team size**: {{e.g., 1 PM + 2 engineers + 1 designer}}
-- **Tech preferences**: {{e.g., Flutter for mobile, Postgres for backend}} → use as `stackHint` default for future `/nexus init`
+- **Tech preferences**: {{e.g., Flutter for mobile, Postgres for backend}} → input to N4 (vision mode), which makes the actual stack decision; not binding
 - **Non-negotiables**: {{e.g., GDPR compliant, offline-first, no third-party trackers}}
 
 ## 7. Open product questions
@@ -135,13 +135,14 @@ After saving, print:
 Summary:
 [3–5 lines: vision in one breath + biggest open question + total feature count]
 
-Next steps (manual — N0 does not auto-init):
+Next steps (manual — N0 does not auto-init or auto-pick stack):
   • Review the vision file
+  • (Recommended) Run /nexus-architect to discuss product-level tech stack with the Tech Lead in vision mode — this locks the stack into docs/visions/[slug]_stack.md and generates an initial CLAUDE.md. Per-feature N4 invocations later inherit this stack.
   • Start with the highest-priority feature: /nexus init [F1.slug]
   • Repeat /nexus init for each feature as bandwidth allows
 ```
 
-N0 does NOT gate the main flow. There is no Gate 0 — once vision is saved, control returns to the user.
+N0 does NOT gate the main flow. There is no Gate 0 — once vision is saved, control returns to the user. Stack-picking is delegated to N4 (vision mode), which is the workflow's stack-decision authority.
 
 ## Style guide
 

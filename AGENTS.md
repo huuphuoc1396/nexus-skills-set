@@ -57,8 +57,14 @@ Orchestrated (state-tracked, gate-enforced):
 [product idea]                                  ⚐ optional, multi-feature only
   │
   ▼
-N0 Vision → docs/visions/[product]_vision.md  (no gate; advisory only)
-  │ user picks one feature slug from the decomposition table
+N0 Vision → docs/visions/[product]_vision.md  (no gate; advisory)
+  │
+  ▼
+N4 (vision mode) → docs/visions/[product]_stack.md + initial CLAUDE.md   ⚐ recommended after N0
+  │ product-level stack locked; per-feature N4 will inherit
+  ▼
+[user picks a feature slug from the decomposition table]
+  │
   ▼
 [feature idea]
   │
@@ -103,7 +109,8 @@ N7 Launch
 | N1 Clarify | user prompt, optional CLAUDE.md, optional `docs/visions/[product]_vision.md` for context | `docs/stories/` |
 | N2 Canvas | `docs/stories/`, optional stackHint | `docs/mockups/` |
 | N3 Define | `docs/stories/`, `docs/mockups/` | `docs/specs/` |
-| N4 Architect | `docs/specs/`, repo state | `docs/plans/`, `CLAUDE.md`, `.nexus/state.json` (stack) |
+| N4 Architect (vision mode) | `docs/visions/[product]_vision.md`, repo state | `docs/visions/[product]_stack.md`, initial `CLAUDE.md` |
+| N4 Architect (feature mode) | `docs/specs/`, `docs/visions/*_stack.md` (inherit), existing `CLAUDE.md`, repo state | `docs/plans/`, `CLAUDE.md` (diff-and-discuss), `.nexus/state.json` (stack) |
 | N5 Build | `docs/plans/`, `docs/specs/`, `CLAUDE.md` | code under `lib/`, `src/`, etc. |
 | N6 Guard | code, `docs/stories/` (ACs), `CLAUDE.md` | tests, `docs/progress/` (bugs) |
 | N7 Launch | code, tests, all artifacts | PR description, optional `.github/workflows/` |
