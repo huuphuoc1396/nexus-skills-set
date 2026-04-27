@@ -10,7 +10,8 @@ Reference for the 7 Nexus nodes — what each is, when to invoke, what they read
 
 | ID | Name | Role | Skill |
 |---|---|---|---|
-| N0 | Nexus Orchestrator | Workflow coordinator, state holder, gate enforcer | [nexus](.claude/skills/nexus/SKILL.md) |
+| Orchestrator | Nexus | Workflow coordinator, state holder, gate enforcer | [nexus](.claude/skills/nexus/SKILL.md) |
+| N0 | Nexus Vision *(optional)* | Product Strategist (decomposes idea → features) | [nexus-vision](.claude/skills/nexus-vision/SKILL.md) |
 | N1 | Nexus Clarify | Business Analyst | [nexus-clarify](.claude/skills/nexus-clarify/SKILL.md) |
 | N2 | Nexus Canvas | UI/UX Designer | [nexus-canvas](.claude/skills/nexus-canvas/SKILL.md) |
 | N3 | Nexus Define | Product Manager | [nexus-define](.claude/skills/nexus-define/SKILL.md) |
@@ -26,6 +27,7 @@ Reference for the 7 Nexus nodes — what each is, when to invoke, what they read
 Direct (standalone, no state tracking):
 
 ```
+/nexus-vision      # N0 (optional product-level pre-step)
 /nexus-clarify
 /nexus-canvas
 /nexus-define
@@ -52,7 +54,13 @@ Orchestrated (state-tracked, gate-enforced):
 ## Data flow
 
 ```
-[idea]
+[product idea]                                  ⚐ optional, multi-feature only
+  │
+  ▼
+N0 Vision → docs/visions/[product]_vision.md  (no gate; advisory only)
+  │ user picks one feature slug from the decomposition table
+  ▼
+[feature idea]
   │
   ▼
 N1 Clarify → docs/stories/[slug]_stories.md ─── Gate 1 ───┐
@@ -91,7 +99,8 @@ N7 Launch
 
 | Node | Reads | Writes |
 |---|---|---|
-| N1 Clarify | user prompt, optional CLAUDE.md | `docs/stories/` |
+| N0 Vision *(optional)* | user prompt, optional CLAUDE.md, prior `docs/visions/`, prior features in state | `docs/visions/` |
+| N1 Clarify | user prompt, optional CLAUDE.md, optional `docs/visions/[product]_vision.md` for context | `docs/stories/` |
 | N2 Canvas | `docs/stories/`, optional stackHint | `docs/mockups/` |
 | N3 Define | `docs/stories/`, `docs/mockups/` | `docs/specs/` |
 | N4 Architect | `docs/specs/`, repo state | `docs/plans/`, `CLAUDE.md`, `.nexus/state.json` (stack) |

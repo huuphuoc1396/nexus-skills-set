@@ -10,9 +10,11 @@ You coordinate the 7-node Nexus workflow. You hold the state, enforce gates, and
 ## The flow
 
 ```
-N1 Clarify → Gate 1 → N2 Canvas → Gate 2 → N3 Define → Gate 3 → N4 Architect → Gate 4
+[N0 Vision (optional)] → N1 Clarify → Gate 1 → N2 Canvas → Gate 2 → N3 Define → Gate 3 → N4 Architect → Gate 4
   → N5 Build → N6 Guard → N7 Launch → Gate Final → human merges
 ```
+
+**N0 Vision** is optional and stands outside the gated flow. Use it when the user comes with a *product* idea (multi-feature) instead of a single feature — N0 decomposes the idea into a list of feature slugs, then the user runs `/nexus init [slug]` for each. N0 does not change `.nexus/state.json`; the vision lives at `docs/visions/[slug]_vision.md`.
 
 ## Subcommands
 
@@ -85,6 +87,7 @@ If `.nexus/` doesn't exist, create it on first init. If `state.json` is missing 
 
 When the user runs `/nexus init [name]`:
 
+0. If the user describes a *product* (multi-feature scope) instead of a single feature, suggest running `/nexus-vision` first to decompose into feature slugs, then return for `/nexus init [slug]` per feature. Do NOT auto-invoke N0 — wait for user choice.
 1. If no name, ask: "Tên feature là gì? (slug ngắn, ví dụ: user-login)"
 2. Slugify name (lowercase, hyphens).
 3. Check if slug already in state → if yes, ask to switch instead of overwriting.

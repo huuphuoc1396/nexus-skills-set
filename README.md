@@ -4,6 +4,8 @@
 
 Nexus is a **Claude Code skill set** that turns a feature idea into a production-ready PR through 7 specialist nodes: **Clarify → Canvas → Define → Architect → Build → Guard → Launch**.
 
+For multi-feature *product* ideas, an optional **N0 Vision** node decomposes the idea into a list of feature slugs first.
+
 This repo is the source/distribution package. Skills live in [`.claude/skills/`](.claude/skills) and run inside Claude Code.
 
 ---
@@ -33,6 +35,7 @@ Then it auto-runs **N1 Clarify**, stops at Gate 1 for your review, and chains fo
 
 | Node | Role | Input | Output |
 |---|---|---|---|
+| **N0 Nexus Vision** *(optional)* | Product Strategist | fuzzy product idea | `docs/visions/[product]_vision.md` (vision + feature decomposition) |
 | **N1 Nexus Clarify** | Business Analyst | feature idea | `docs/stories/[slug]_stories.md` |
 | **N2 Nexus Canvas** | UI/UX Designer | approved stories | `docs/mockups/[slug]/*.html` |
 | **N3 Nexus Define** | Product Manager | stories + mockups | `docs/specs/[slug]_spec.md` |
@@ -44,6 +47,7 @@ Then it auto-runs **N1 Clarify**, stops at Gate 1 for your review, and chains fo
 Each node is a standalone skill — you can run any of them directly:
 
 ```
+/nexus-vision     # N0 (optional) — decompose a product idea into feature slugs
 /nexus-clarify    # standalone, no state tracking
 /nexus-canvas
 /nexus-define
@@ -134,6 +138,7 @@ nexus-skills-set/
 ├── .claude/
 │   └── skills/
 │       ├── nexus/SKILL.md             (orchestrator — owns state schema + bug-loop)
+│       ├── nexus-vision/SKILL.md      (N0 — optional product decomposer)
 │       ├── nexus-clarify/SKILL.md     (N1)
 │       ├── nexus-canvas/SKILL.md      (N2)
 │       ├── nexus-define/SKILL.md      (N3)
@@ -141,7 +146,8 @@ nexus-skills-set/
 │       ├── nexus-build/SKILL.md       (N5)
 │       ├── nexus-guard/SKILL.md       (N6)
 │       └── nexus-launch/SKILL.md      (N7)
-└── docs/                              (per-feature artifacts written here)
+└── docs/                              (per-feature/product artifacts written here)
+    ├── visions/                       (N0 outputs — product vision + feature decomposition)
     ├── stories/
     ├── mockups/
     ├── specs/
@@ -156,10 +162,12 @@ nexus-skills-set/
 ## Roadmap
 
 - [x] v1.0 — 7 skills + orchestrator + templates
+- [x] v1.5 — N0 Vision (optional product decomposer)
 - [ ] v1.1 — Plugin marketplace package (`.claude-plugin`)
 - [ ] v1.2 — Sub-agent variants for parallel work (e.g., N2 designs many screens in parallel)
 - [ ] v1.3 — Stack profile presets (`@nexus stack flutter`, `@nexus stack nextjs`)
 - [ ] v1.4 — Slack/Linear integration via MCP for cross-tool gate notifications
+- [ ] v1.6 — `/nexus init-from-vision` — batch-init multiple features from a vision in one go
 
 ---
 
