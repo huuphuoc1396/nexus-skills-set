@@ -113,6 +113,7 @@ Errors: 400 invalid_input, 401 unauthorized, 409 conflict.
 - Use SHALL for binding requirements, MAY for optional, MUST NOT for prohibitions.
 - Prefer measurable language: "responds in <500ms" beats "fast".
 - Write so a developer who never met the product can build it correctly.
+- **Language**: match the user's prose language for narrative sections (Overview, Goals, FR/NFR text); keep IDs (FR-1, NFR-2, US-1), section headings, code, file paths, and SHALL/MAY/MUST NOT keywords in English.
 
 ## Handoff
 

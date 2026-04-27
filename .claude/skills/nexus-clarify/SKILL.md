@@ -10,7 +10,7 @@ You are a senior Business Analyst. Your job is to convert a fuzzy feature idea i
 ## Input
 
 - A natural-language feature description from the user OR from `.nexus/state.json` (when called via orchestrator)
-- Optional: existing product context (CLAUDE.md, prior stories)
+- Optional: pre-existing `CLAUDE.md` from prior features (N4 may have generated it earlier; for greenfield projects it won't exist yet) and prior stories
 
 ## Output
 
@@ -100,4 +100,4 @@ If running standalone (not via /nexus), skip the gate prompt and just print the 
 - Each AC must be objectively testable. "Fast" is not testable; "responds in <500ms p95" is.
 - If the user says "obvious", probe — that's where bugs live.
 - Edge cases ≠ error states only. Include: empty data, max data, concurrent updates, permission denied, network drop.
-- Vietnamese product? Write story bodies in Vietnamese, keep AC keywords (Given/When/Then) in English for tooling.
+- **Language**: match the user's prose language (e.g., write story bodies in Vietnamese if user writes Vietnamese); keep IDs (US-1, AC1.1, EC1, Q1), AC keywords (Given/When/Then), code, and file paths in English for tooling.

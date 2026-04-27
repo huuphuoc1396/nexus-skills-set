@@ -77,16 +77,26 @@ State lives in `.nexus/state.json` (auto-created on first `init`). Schema:
   "features": {
     "feature-slug": {
       "name": "...",
+      "createdAt": "ISO datetime",
+      "updatedAt": "ISO datetime",
       "currentNode": "N1|N2|...|done",
       "gateStatus": "in-progress|pending-review|approved|revising",
       "stack": null,
       "stackHint": null,
-      "artifacts": { "stories": "...", "mockups": "...", ... },
-      "history": [...]
+      "artifacts": { "stories": "...", "mockups": "...", "spec": "...", "plan": "...", "progress": "...", "claudeMd": "..." },
+      "tasks": [
+        { "id": "TASK-001", "title": "...", "estimate": "S|M|L", "status": "pending|in-progress|done|blocked", "blocker": null }
+      ],
+      "bugLoop": { "iteration": 0, "lastBugReport": null },
+      "history": [
+        { "at": "ISO", "node": "N1", "event": "started|completed|revised|approved|blocked|aborted|bug-loop", "note": "..." }
+      ]
     }
   }
 }
 ```
+
+The full schema (with all enums) lives in [`.claude/skills/nexus/SKILL.md`](.claude/skills/nexus/SKILL.md).
 
 A human-readable mirror lives at `docs/progress/[slug]_progress.md`.
 
@@ -122,7 +132,7 @@ nexus-skills-set/
 ├── AGENTS.md                          (agent reference / read-write matrix)
 ├── .claude/
 │   └── skills/
-│       ├── nexus/SKILL.md             (orchestrator)
+│       ├── nexus/SKILL.md             (orchestrator — owns state schema + bug-loop)
 │       ├── nexus-clarify/SKILL.md     (N1)
 │       ├── nexus-canvas/SKILL.md      (N2)
 │       ├── nexus-define/SKILL.md      (N3)
@@ -130,14 +140,6 @@ nexus-skills-set/
 │       ├── nexus-build/SKILL.md       (N5)
 │       ├── nexus-guard/SKILL.md       (N6)
 │       └── nexus-launch/SKILL.md      (N7)
-├── templates/                         (artifact templates referenced by skills)
-│   ├── stories.template.md
-│   ├── mockup.template.html
-│   ├── spec.template.md
-│   ├── plan.template.md
-│   ├── progress.template.md
-│   ├── pr.template.md
-│   └── state.template.json
 └── docs/                              (per-feature artifacts written here)
     ├── stories/
     ├── mockups/
@@ -145,6 +147,8 @@ nexus-skills-set/
     ├── plans/
     └── progress/
 ```
+
+> Each SKILL.md inlines its artifact template — no separate `templates/` folder. This keeps skills self-contained when you copy them into another project.
 
 ---
 

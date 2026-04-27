@@ -170,7 +170,7 @@ If no design system exists, default to:
 - Rounded corners (8–16px)
 - Subtle shadows, not harsh borders
 - Sentence-case labels, no SHOUTY CAPS
-- Vietnamese product? Use natural Vietnamese copy in mockups, not Lorem Ipsum
+- **Language**: match the user's prose language for in-mockup copy (use real Vietnamese strings when user writes Vietnamese — never Lorem Ipsum); keep token names, component names, file paths in English
 
 ## Handoff
 

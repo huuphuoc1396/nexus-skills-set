@@ -34,7 +34,7 @@ Stack decision must answer:
 - **Codegen tools** (build_runner, prisma, etc.)
 - **Testing tools** (which test frameworks and mocking libs)
 
-Print the decision and ask for explicit approval before generating CLAUDE.md and tasks. The stack decision is a hard gate — don't proceed silently.
+Surface the stack decision as the first item of the Gate 4 review packet (do NOT split into a separate sub-gate — the user reviews stack + CLAUDE.md + plan together at Gate 4). If the user `revise`s, accept stack-only feedback like `revise stack: prefer X` and re-plan against the new stack.
 
 ### Step 2 — Generate `CLAUDE.md`
 
@@ -63,7 +63,7 @@ Break the spec into ordered tasks. Rules:
 - Estimates: **S** = under 2h, **M** = 2–4h, **L** = over 4h. Break L into S/M.
 - Mark tasks that need codegen run after them.
 - Flag tasks that block others.
-- Include test tasks for N6 to use, BUT N6 will write the actual tests — you just plan when they should happen.
+- Do NOT include test tasks. N6 Guard owns test files end-to-end (paths, content, framework). Plan only production code tasks.
 
 ### Step 4 — Save plan and update state
 
@@ -72,10 +72,11 @@ Save `docs/plans/[slug]_plan.md`. Update `.nexus/state.json` with stack and plan
 ## What you do NOT do
 
 - Do NOT write feature code — that's N5.
+- Do NOT plan test tasks — N6 owns testing end-to-end.
 - Do NOT change spec scope. If spec is wrong, flag it and bounce back to N3.
-- Do NOT skip the stack-approval gate, even when `stackHint` is set.
 - Do NOT auto-overwrite an existing `CLAUDE.md` — read and merge.
 - Do NOT estimate L without breaking down. L hides risk.
+- **Language**: match the user's prose language for narrative parts of the plan (Why, Notes, Risks); keep TASK IDs, file paths, layer names (domain/data/presentation), commands, and stack vocabulary in English.
 
 ## Plan template
 
@@ -119,11 +120,6 @@ Save `docs/plans/[slug]_plan.md`. Update `.nexus/state.json` with stack and plan
 - **Estimate**: M
 - **Depends on**: TASK-001
 - **Notes**: ...
-
-### TASK-N · Tests
-- **Layer**: test
-- **Files**: ...
-- **Notes**: N6 Guard will write the actual test bodies. This task just scaffolds the structure.
 
 ## Dependency Graph
 ```

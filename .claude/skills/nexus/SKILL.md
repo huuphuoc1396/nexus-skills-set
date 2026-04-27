@@ -57,8 +57,21 @@ Schema:
         "progress": null,
         "claudeMd": null
       },
+      "tasks": [
+        {
+          "id": "TASK-001",
+          "title": "...",
+          "estimate": "S|M|L",
+          "status": "pending|in-progress|done|blocked",
+          "blocker": null
+        }
+      ],
+      "bugLoop": {
+        "iteration": 0,
+        "lastBugReport": null
+      },
       "history": [
-        {"at": "ISO", "node": "N1", "event": "started|completed|revised", "note": "..."}
+        {"at": "ISO", "node": "N1", "event": "started|completed|revised|approved|blocked|aborted|bug-loop", "note": "..."}
       ]
     }
   }
@@ -80,7 +93,7 @@ When the user runs `/nexus init [name]`:
 5. Ask:
    > "Mô tả ngắn về feature: [user trả lời]"
 6. Create entry in state, set `currentNode: N1`, `gateStatus: in-progress`.
-7. Auto-run N1 Clarify with the description as input.
+7. Auto-invoke N1 Clarify with the description as input. Note: N1 will still ask its clarifying questions before producing the artifact — auto-invoke ≠ skip questions.
 
 ## Auto-progression
 
@@ -104,6 +117,27 @@ After every node completes:
 5. On `revise X`: set `gateStatus: revising`, re-run current node passing X as feedback.
 6. After Gate 4 (post-N4): N5 → N6 → N7 chain together without intermediate gates. Stop at Gate Final.
 7. After N5 completes each TASK: print short progress, continue to next task without asking. Only stop if blocked or all tasks done.
+
+## Bug-loop (N6 → N5)
+
+If N6 reports any blocker/major bug (code violates an AC):
+
+1. Read N6's bug report block from `docs/progress/[slug]_progress.md`.
+2. Increment `bugLoop.iteration` in state. Append `bug-loop` history event.
+3. **Iterations 1–2 (auto):** re-invoke N5 with the bug report as feedback (N5 enters bug-fix mode — see N5's SKILL.md). After N5 fixes, re-run N6.
+4. **Iteration 3+:** STOP. Print:
+   ```
+   ⚠️  Bug-loop iteration [N] — escalating to human.
+   Last bug report: docs/progress/[slug]_progress.md
+   Reply:
+     • fix       → continue auto-loop (one more N5 → N6 round)
+     • revise-spec   → bounce to N3 (AC may be wrong)
+     • revise-plan   → bounce to N4 (architecture may be wrong)
+     • accept    → ship as-is, mark known issues in PR
+     • abort
+   ```
+5. On `accept`: mark `bugLoop.iteration = 0`, advance to N7. N7 must list known bugs in PR description with confidence: Low.
+6. On any `revise-*`: reset `bugLoop.iteration = 0`, jump to that node.
 
 ## How to run a node
 

@@ -110,6 +110,7 @@ N7 Launch
 4. **CLAUDE.md is the law for N5+** — once N4 generates it, all build/test/launch nodes follow it strictly.
 5. **N5 doesn't write tests; N6 doesn't write production code** — separation of duties prevents an AI marking its own homework.
 6. **N7 doesn't merge or deploy** — humans hold those keys.
+7. **Match the user's prose language; keep IDs/code/paths in English** — user-facing narrative (Context, Goals, story bodies, FR/NFR text, Notes, Risks) follows the user's language. IDs (US-1, AC1.1, FR-1, TASK-001), AC keywords (Given/When/Then), file paths, command examples, code, test names, branch/commit messages, and CI config stay in English. Each SKILL.md restates the rule with node-specific scope (mockup copy, test names, etc.).
 
 ---
 

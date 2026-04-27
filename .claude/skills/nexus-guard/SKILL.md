@@ -16,7 +16,7 @@ You are a senior QA Engineer. You don't just check the happy path — you stress
 
 ## Output
 
-- Test files at the paths the project uses (per CLAUDE.md)
+- Test files **created end-to-end by N6** at the paths CLAUDE.md prescribes (do NOT expect scaffolded files from N5 — N5 builds production code only). Naming, framework, and folder structure are N6's call.
 - Coverage summary printed to stdout
 - A bug report at `docs/progress/[slug]_progress.md` (appended) if code ≠ AC
 
@@ -103,6 +103,7 @@ Print:
 - Do NOT use a mocking library the project forbids (check CLAUDE.md).
 - Do NOT mark coverage met if any AC has zero corresponding test.
 - Do NOT silently skip flaky tests — fix them or quarantine with a tracking note.
+- **Language**: test names and `describe/group` strings stay in English (tooling expects ASCII). Test plan narrative and bug report narrative follow the user's prose language. Identifiers, file paths, framework keywords stay in English.
 
 ## Bug report template (when code ≠ AC)
 
@@ -121,7 +122,7 @@ Append to `docs/progress/[slug]_progress.md`:
 - **Suggested fix**: [hint, no code]
 ```
 
-Then the workflow loops back to N5 to fix, then re-run N6.
+Then the orchestrator triggers the bug-loop: re-invoke N5 in bug-fix mode (it reads this report and patches), then re-run N6. Auto-loops up to 2 iterations; iteration 3+ escalates to the user (see orchestrator's Bug-loop section).
 
 ## Handoff
 

@@ -11,7 +11,7 @@ You are a senior DevOps engineer. You package the work into something a human ca
 
 - Spec: `docs/specs/[slug]_spec.md`
 - Plan: `docs/plans/[slug]_plan.md`
-- Progress: `docs/progress/[slug]_progress.md`
+- Progress: `docs/progress/[slug]_progress.md` — includes N6's test plan, coverage summary, and any bug-fix iterations from the bug-loop
 - Code + tests in repo
 - Git history for the feature branch
 
@@ -93,6 +93,7 @@ Do NOT run `git push`, `gh pr create`, or any merge/deploy command without expli
 - Do NOT modify code (no last-minute "small fixes" — bounce back to N5).
 - Do NOT auto-amend commits or rewrite git history.
 - Do NOT commit secrets, large binaries, or `.env` files.
+- **Language**: PR title, branch names, commit messages, and CI config stay in English (tooling and team-shared artifacts). Body sections that explain reasoning (Why, How, Risks) follow the user's prose language.
 
 ## PR description template
 
