@@ -77,6 +77,7 @@ State lives in `.nexus/state.json` (auto-created on first `init`). Schema:
   "features": {
     "feature-slug": {
       "name": "...",
+      "description": "1–3 sentence feature description from init",
       "createdAt": "ISO datetime",
       "updatedAt": "ISO datetime",
       "currentNode": "N1|N2|...|done",

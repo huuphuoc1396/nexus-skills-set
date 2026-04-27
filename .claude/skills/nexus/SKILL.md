@@ -43,6 +43,7 @@ Schema:
   "features": {
     "feature-slug": {
       "name": "Human readable name",
+      "description": "1–3 sentence feature description from user at init — preserved across sessions so N1 can re-read after restart/revise",
       "createdAt": "ISO datetime",
       "updatedAt": "ISO datetime",
       "currentNode": "N1|N2|N3|N4|N5|N6|N7|done",
@@ -92,7 +93,7 @@ When the user runs `/nexus init [name]`:
    > Ví dụ: flutter+riverpod, nextjs+ts, go+postgres, hoặc 'skip'"
 5. Ask:
    > "Mô tả ngắn về feature: [user trả lời]"
-6. Create entry in state, set `currentNode: N1`, `gateStatus: in-progress`.
+6. Create entry in state, set `currentNode: N1`, `gateStatus: in-progress`. Persist the description into `features[slug].description` so it survives session restarts and revise loops.
 7. Auto-invoke N1 Clarify with the description as input. Note: N1 will still ask its clarifying questions before producing the artifact — auto-invoke ≠ skip questions.
 
 ## Auto-progression
@@ -179,8 +180,10 @@ If user provided `stackHint` at init, N4 should default to it but is allowed to 
 | 1 (after N1) | Stories, ACs, edge cases, scope | run N2 |
 | 2 (after N2) | HTML mockup, UX flow, states | run N3 |
 | 3 (after N3) | Feature spec, data model, out-of-scope | run N4 |
-| 4 (after N4) | Stack choice, task list, estimates | run N5 → N6 → N7 chain |
+| 4 (after N4) | Stack choice, CLAUDE.md, task list, estimates | run N5 → N6 → N7 chain |
 | Final (after N7) | Code, tests, PR description | human merges |
+
+**Gate 2 has two phases.** N2 ships the cheap text wireframe first and stops for approval before drawing HTML — this is a cost optimization (HTML is expensive to iterate). Both phases count as Gate 2 in the gate model: orchestrator surfaces both stops, but the gate counter doesn't advance until HTML is approved. Other gates are single-phase.
 
 ## Standalone sub-skill invocation
 
