@@ -1,0 +1,17 @@
+# Nexus runtime state
+.nexus/
+
+# Local Claude Code settings (machine-specific paths)
+.claude/settings.local.json
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
+
+# Environment
+.env
+.env.local
+.env.*.local

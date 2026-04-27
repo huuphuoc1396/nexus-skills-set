@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{SCREEN_NAME}} — {{STATE}}</title>
+  <style>
+    :root {
+      /* Color tokens */
+      --color-primary: #00897B;
+      --color-primary-dark: #00695C;
+      --color-bg: #FAFAFA;
+      --color-surface: #FFFFFF;
+      --color-text: #1A1A1A;
+      --color-muted: #6B7280;
+      --color-border: #E5E7EB;
+      --color-success: #10B981;
+      --color-warning: #F59E0B;
+      --color-error: #EF4444;
+
+      /* Spacing tokens */
+      --space-xs: 4px;
+      --space-sm: 8px;
+      --space-md: 16px;
+      --space-lg: 24px;
+      --space-xl: 32px;
+
+      /* Radius + elevation */
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+
+      /* Type */
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: var(--font);
+      margin: 0;
+      color: var(--color-text);
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      min-height: 100vh;
+    }
+    .canvas {
+      padding: var(--space-lg);
+      background: var(--color-bg);
+    }
+    .device-frame {
+      max-width: 390px;
+      margin: 0 auto;
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      min-height: 700px;
+    }
+
+    /* === Screen-specific styles below === */
+
+    .annotations {
+      background: #fff;
+      border-left: 1px solid var(--color-border);
+      padding: var(--space-lg);
+      font-size: 13px;
+      overflow-y: auto;
+      max-height: 100vh;
+      position: sticky;
+      top: 0;
+    }
+    .annotations h3 { margin-top: 0; font-size: 15px; }
+    .annotations h4 { margin: var(--space-md) 0 var(--space-xs); font-size: 13px; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .annotations ul { margin: 0; padding-left: 18px; }
+    .annotations li { margin-bottom: 4px; color: var(--color-muted); }
+    .annotations code { background: #F3F4F6; padding: 1px 6px; border-radius: 4px; font-size: 12px; }
+    .annotations .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+    .badge-state { background: #DBEAFE; color: #1E40AF; }
+    .badge-warn { background: #FEF3C7; color: #92400E; }
+  </style>
+</head>
+<body>
+  <main class="canvas">
+    <div class="device-frame">
+      <!-- =============================================== -->
+      <!-- TODO: Replace with the actual screen mockup     -->
+      <!-- Use design tokens via CSS custom properties     -->
+      <!-- Do not inline hex colors                        -->
+      <!-- =============================================== -->
+    </div>
+  </main>
+
+  <aside class="annotations">
+    <h3>Engineering Handoff</h3>
+    <p><span class="badge badge-state">{{STATE}}</span></p>
+
+    <h4>Component Map</h4>
+    <ul>
+      <li><code>{{element-1}}</code> → <code>{{Component / Widget name}}</code></li>
+      <li><code>{{element-2}}</code> → <code>{{Component / Widget name}}</code></li>
+    </ul>
+
+    <h4>Design Tokens Used</h4>
+    <ul>
+      <li>Colors: <code>color.primary</code>, <code>color.muted</code></li>
+      <li>Spacing: <code>space.md</code>, <code>space.lg</code></li>
+      <li>Radius: <code>radius.md</code></li>
+    </ul>
+
+    <h4>States</h4>
+    <ul>
+      <li>default</li>
+      <li>loading</li>
+      <li>empty</li>
+      <li>error</li>
+    </ul>
+
+    <h4>Interactions</h4>
+    <ul>
+      <li>Tap header back → previous route</li>
+      <li>Tap row → /detail/:id</li>
+      <li>Tap CTA → action / new route</li>
+    </ul>
+
+    <h4>Open Questions</h4>
+    <ul>
+      <li>{{Question for BA / PM}}</li>
+    </ul>
+  </aside>
+</body>
+</html>
